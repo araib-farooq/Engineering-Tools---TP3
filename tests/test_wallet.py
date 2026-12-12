@@ -24,11 +24,15 @@ def test_wallet_creation_valid():
     # TODO [Student A]:
     # 1. Create a Wallet with student_id="charlie.epita", balance_cents=1500, profile="standard"
     # 2. Assert that attributes match expected values
-    student_id="charlie.epita"
-    balance_cents=1500
-    profile="standard"
+    wallet = Wallet(
+        student_id="charlie.epita",
+        balance_cents=1500,
+        profile="standard",
+    )
+    assert wallet.student_id == "charlie.epita"
+    assert wallet.balance_cents ==1500
+    assert wallet.profile == "standard"
 
-    pass
 
 
 def test_wallet_creation_negative_balance_raises():
@@ -36,7 +40,8 @@ def test_wallet_creation_negative_balance_raises():
     # TODO [Student A]:
     # Use pytest.raises(NegativeBalanceError):
     #     Wallet(student_id="bad.student", balance_cents=-500)
-    pass
+    with pytest.raises(NegativeBalanceError):
+        Wallet(student_id="bad.student", balance_cents=-500)
 
 
 def test_wallet_creation_invalid_profile_raises():
@@ -44,7 +49,8 @@ def test_wallet_creation_invalid_profile_raises():
     # TODO [Student A]:
     # Use pytest.raises(InvalidProfileError):
     #     Wallet(student_id="bad.profile", balance_cents=1000, profile="vip")
-    pass
+    with pytest.raises(InvalidProfileError):
+        Wallet(student_id="bad.profile", balance_cents=1000, profile="vip")
 
 
 # ==============================================================================
@@ -79,7 +85,8 @@ def test_calculate_discount_negative_amount_raises():
     # TODO [Student A]:
     # with pytest.raises(ValueError, match="negative"):
     #     calculate_discount(-100, "standard")
-    pass
+    with pytest.raises(ValueError, match="negative"):
+        calculate_discount(-100, "standard")
 
 
 def test_calculate_discount_invalid_profile_raises():
@@ -87,4 +94,5 @@ def test_calculate_discount_invalid_profile_raises():
     # TODO [Student A]:
     # with pytest.raises(InvalidProfileError):
     #     calculate_discount(1000, "alumni")
-    pass
+    with pytest.raises(InvalidProfileError):
+        calculate_discount(1000, "alumni")
